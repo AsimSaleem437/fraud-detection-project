@@ -17,10 +17,6 @@ evaluation, and a UI to try the model interactively.
   or mapped back to real-world meaning. Only `Time` (seconds since the
   first transaction) and `Amount` are in their original form.
 
-## Getting the real data
-
-This sandbox has no internet access, so the real CSV isn't bundled in this
-zip. Two options:
 
 **Option A — use the real data (recommended for actual conclusions):**
 1. Download `creditcard.csv` from Kaggle (link above) — requires a free
@@ -171,15 +167,4 @@ Covers data validation/cleaning, feature engineering correctness
 (determinism, no leakage of nulls, correct derived features), and the
 imbalance-handling utilities.
 
-## Suggested next steps
 
-- Swap in the real Kaggle CSV and re-run `python main.py`.
-- Try `split.strategy: time_based` in `config.yaml` and compare test PR-AUC
-  against the stratified split — a meaningful drop signals the fraud
-  pattern is non-stationary over time.
-- Try `imbalance.strategy: smote` vs `undersample` vs `class_weight` and
-  compare validation PR-AUC per model in `models/training_results.json`.
-- Add MLflow tracking (`mlflow.enabled: true` in config.yaml is a hook, not
-  fully wired) if you want experiment history across many runs.
-- Package `FraudPredictor` (in `src/models/predict.py`) behind a small
-  FastAPI service for a real-time scoring endpoint.
