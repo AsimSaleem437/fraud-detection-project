@@ -1,0 +1,36 @@
+# Core
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+pyyaml>=6.0
+joblib>=1.3
+
+# ML
+scikit-learn>=1.3
+xgboost>=1.7          # optional but recommended - pipeline auto-skips if missing
+imbalanced-learn>=0.11 # optional - for SMOTE / undersampling, auto-skips if missing
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.12
+
+# File formats
+# Intermediate data (interim/processed splits) is stored as CSV by default
+# so the project runs with zero extra dependencies. If you'd rather use
+# parquet (faster, smaller on disk), install pyarrow and swap the
+# to_csv/read_csv calls in src/data and src/features/build_features.py.
+# pyarrow>=14.0
+
+# Testing
+pytest>=7.4
+pytest-cov>=4.1
+
+# Experiment tracking (optional, disabled by default in config.yaml)
+mlflow>=2.8
+
+# Notebook support
+jupyter>=1.0
+ipykernel>=6.25
+
+# UI
+streamlit>=1.32
